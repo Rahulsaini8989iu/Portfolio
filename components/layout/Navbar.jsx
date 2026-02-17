@@ -59,7 +59,7 @@ export default function Navbar() {
                 About
               </Link>
               <Link 
-                href="/projects" 
+                href="/project" 
                 className="text-gray-300 hover:text-white py-2"
                 onClick={() => setIsMenuOpen(false)}
               >
