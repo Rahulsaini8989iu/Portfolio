@@ -19,7 +19,7 @@ export default function Navbar() {
           <div className="hidden md:flex text-gray-300 items-center space-x-8">
             <Link href="/" className="hover:text-white transition">Home</Link>
             <Link  href="/about" className="hover:text-white transition">About</Link>
-            <Link href="/projects" className="hover:text-white transition">Projects</Link>
+            <Link href="/project" className="hover:text-white transition">Projects</Link>
             <Link href="/tasks" className="hover:text-white transition">Tasks</Link>
             
             {/* Contact Button */}

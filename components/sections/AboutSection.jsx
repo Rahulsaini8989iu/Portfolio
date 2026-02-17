@@ -1,6 +1,7 @@
 'use client';
 import { motion } from 'framer-motion';
 import ResumeDownload from '@/components/ResumeDownload'; // ADD THIS IMPORT
+import Link from 'next/link';
 
 export default function About() {
     return (
@@ -55,9 +56,10 @@ export default function About() {
                             <motion.button
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
+
                                 className="bg-orange-500 hover:bg-orange-600 text-white font-medium py-3 px-6 rounded-full text-sm md:text-base transition duration-300"
                             >
-                                More About Me
+                               <Link href="/about" >More About Me </Link>
                             </motion.button>
 
                             {/* RESUME DOWNLOAD BUTTON - UPDATED */}
