@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 
 export default function TasksDashboard() {
 
@@ -31,12 +32,6 @@ export default function TasksDashboard() {
   };
 
   /* Joke */
-  const jokesFallback = [
-    "Why do programmers prefer dark mode? Because light attracts bugs!",
-    "Debugging: Removing bugs from code.",
-    "I told my code a joke… it didn’t react.",
-    "Why Java devs wear glasses? Because they don’t C#."
-  ];
   const [joke, setJoke] = useState("");
 
   const fetchJoke = async () => {
@@ -47,9 +42,7 @@ export default function TasksDashboard() {
       const data = await res.json();
       setJoke(data.setup + " — " + data.punchline);
     } catch {
-      setJoke(
-        jokesFallback[Math.floor(Math.random() * jokesFallback.length)]
-      );
+      setJoke("No joke available 😅");
     }
   };
 
@@ -63,8 +56,8 @@ export default function TasksDashboard() {
     { q: "MongoDB is?", a: "Database", o: ["Server", "Database", "Language"] },
     { q: "Tailwind is?", a: "CSS Framework", o: ["JS", "CSS Framework", "DB"] },
     { q: "Next.js based on?", a: "React", o: ["Vue", "React", "Angular"] },
-    { q: "Node.js runtime?", a: "JS Runtime", o: ["DB", "JS Runtime", "Browser"] },
-    { q: "API stands for?", a: "Application Programming Interface", o: ["App Page", "Application Programming Interface", "Array Program"] }
+    { q: "Node runtime?", a: "JS Runtime", o: ["DB", "JS Runtime", "Browser"] },
+    { q: "API full form?", a: "Application Programming Interface", o: ["App Page", "Application Programming Interface", "Array Program"] }
   ];
 
   const [index, setIndex] = useState(0);
@@ -86,46 +79,57 @@ export default function TasksDashboard() {
     let i;
     if (run) {
       i = setInterval(() => {
-        setColor("#" + Math.floor(Math.random() * 16777215).toString(16));
-      }, 600);
+        setColor("#" + Math.floor(Math.random()*16777215).toString(16));
+      }, 700);
     }
     return () => clearInterval(i);
   }, [run]);
 
+  const cardAnim = {
+    initial: { opacity: 0, y: 30 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.6 }
+  };
+
   return (
-    <div
-      className="min-h-screen p-10 bg-neutral-950 text-white"
-      style={{ transition: "0.3s" }}
-    >
+    <div className="bg-neutral-950 text-white min-h-screen px-4 sm:px-6 md:px-10 py-10">
 
-      <h1 className="text-4xl font-bold text-center mb-10">
+      <motion.h1
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-10"
+      >
         Advanced Tasks Dashboard
-      </h1>
+      </motion.h1>
 
-      <div className="grid md:grid-cols-2 gap-8">
+      <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2">
 
         {/* OTP */}
-        <div className="p-6 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700">
-          <h2 className="text-xl mb-3">OTP Generator</h2>
+        <motion.div {...cardAnim}
+          className="p-6 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700"
+        >
+          <h2 className="text-lg md:text-xl mb-3">OTP Generator</h2>
 
-          <div className="flex gap-2 mb-4">
+          <div className="flex flex-wrap gap-2 mb-4">
             {otp.split("").map((n, i) => (
-              <div
-                key={i}
-                className="w-12 h-12 bg-black/50 flex items-center justify-center rounded text-lg"
+              <div key={i}
+                className="w-10 sm:w-12 h-12 bg-black/50 flex items-center justify-center rounded text-lg"
               >
                 {n}
               </div>
             ))}
           </div>
 
-          <button onClick={generateOTP} className="bg-black px-4 py-2 rounded">
+          <button onClick={generateOTP}
+            className="bg-black px-4 py-2 rounded w-full sm:w-auto">
             Generate OTP
           </button>
-        </div>
+        </motion.div>
 
         {/* Password */}
-        <div className="p-6 rounded-xl bg-gradient-to-br from-purple-600 to-pink-600">
+        <motion.div {...cardAnim}
+          className="p-6 rounded-xl bg-gradient-to-br from-purple-600 to-pink-600"
+        >
           <h2>Password Generator</h2>
 
           <input
@@ -134,13 +138,18 @@ export default function TasksDashboard() {
             className="w-full text-black px-3 py-2 rounded my-3"
           />
 
-          <button onClick={generatePassword} className="bg-black px-4 py-2 rounded">
-            Generate
+          <button
+            onClick={generatePassword}
+            className="bg-black px-4 py-2 rounded w-full sm:w-auto"
+          >
+            Generate Password
           </button>
-        </div>
+        </motion.div>
 
         {/* Calculator */}
-        <div className="p-6 rounded-xl bg-gradient-to-br from-green-600 to-emerald-700">
+        <motion.div {...cardAnim}
+          className="p-6 rounded-xl bg-gradient-to-br from-green-600 to-emerald-700"
+        >
           <h2>Calculator</h2>
 
           <input
@@ -151,8 +160,7 @@ export default function TasksDashboard() {
 
           <div className="grid grid-cols-4 gap-2">
             {"789/456*123-0.+".split("").map((b) => (
-              <button
-                key={b}
+              <button key={b}
                 onClick={() => setCalc(calc + b)}
                 className="bg-black/50 p-2 rounded"
               >
@@ -174,24 +182,32 @@ export default function TasksDashboard() {
               =
             </button>
           </div>
-        </div>
+        </motion.div>
 
         {/* Joke */}
-        <div className="p-6 rounded-xl bg-gradient-to-br from-orange-500 to-red-600">
+        <motion.div {...cardAnim}
+          className="p-6 rounded-xl bg-gradient-to-br from-orange-500 to-red-600"
+        >
           <h2>Random Joke</h2>
           <p className="my-3">{joke}</p>
-          <button onClick={fetchJoke} className="bg-black px-4 py-2 rounded">
+
+          <button
+            onClick={fetchJoke}
+            className="bg-black px-4 py-2 rounded w-full sm:w-auto"
+          >
             Get Joke
           </button>
-        </div>
+        </motion.div>
 
         {/* Quiz */}
-        <div className="p-6 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-700 col-span-2">
+        <motion.div {...cardAnim}
+          className="p-6 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-700 md:col-span-2"
+        >
           <h2>General Quiz</h2>
 
           {index < 10 ? (
             <>
-              <p className="my-4 text-lg">{questions[index].q}</p>
+              <p className="my-4">{questions[index].q}</p>
 
               {questions[index].o.map((opt) => (
                 <button
@@ -205,31 +221,34 @@ export default function TasksDashboard() {
             </>
           ) : (
             <div>
-              <h3 className="text-xl">Quiz Completed</h3>
               <p>Correct: {correct}</p>
               <p>Wrong: {wrong}</p>
               <p>Score: {correct}/10</p>
             </div>
           )}
-        </div>
+        </motion.div>
 
         {/* Random Color */}
-        <div className="p-6 rounded-xl bg-gradient-to-br from-yellow-400 to-lime-600 col-span-2">
+        <motion.div {...cardAnim}
+          className="p-6 rounded-xl bg-gradient-to-br from-yellow-400 to-lime-600 md:col-span-2"
+        >
           <h2>Random Color Generator</h2>
 
-          <div
-            style={{ background: color }}
-            className="h-28 rounded mb-4 shadow-xl"
+          <motion.div
+            animate={{ backgroundColor: color }}
+            className="h-32 rounded mb-4"
           />
 
-          <button onClick={() => setRun(true)} className="bg-black px-4 py-2 mr-3 rounded">
+          <button onClick={() => setRun(true)}
+            className="bg-black px-4 py-2 mr-3 rounded">
             Start
           </button>
 
-          <button onClick={() => setRun(false)} className="bg-black px-4 py-2 rounded">
+          <button onClick={() => setRun(false)}
+            className="bg-black px-4 py-2 rounded">
             Stop
           </button>
-        </div>
+        </motion.div>
 
       </div>
     </div>

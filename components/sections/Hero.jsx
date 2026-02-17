@@ -1,6 +1,7 @@
 'use client';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 
 export default function Hero() {
   const [showWelcome, setShowWelcome] = useState(true);
@@ -119,9 +120,11 @@ export default function Hero() {
             transition={{ delay: 2.7, duration: 0.8 }}
             className="mb-12 sm:mb-14 md:mb-16"
           >
+              
             <button className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-bold py-3 sm:py-4 px-8 sm:px-10 rounded-full text-base sm:text-lg md:text-xl transition-all duration-300 transform hover:scale-105 shadow-lg w-full sm:w-auto">
-              Explore My Work →
+             <Link href="/project"> Explore My Work → </Link>
             </button>
+           
           </motion.div>
 
           {/* Tech Topics Marquee - Responsive */}
