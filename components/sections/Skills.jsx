@@ -8,7 +8,10 @@ const skillsCategories = [
       { name: 'React', level: 90 },
       { name: 'Next.js', level: 85 },
       { name: 'JavaScript', level: 88 },
+      { name: 'TypeScript', level: 50 },
+      { name: 'React Native', level: 60 },
       { name: 'HTML/CSS', level: 95 },
+      { name: 'Three.js', level: 45 },
       { name: 'Tailwind CSS', level: 92 },
        { name: 'Prisma', level: 42 }
     ]
@@ -21,7 +24,9 @@ const skillsCategories = [
       { name: 'MongoDB', level: 60 },
       { name: 'Neon', level: 60 },
       { name: 'MySQL', level: 60 },
-      { name: 'REST API', level: 15 }
+      { name: 'REST API', level: 15 },
+      { name: 'Supabase', level: 60 },
+      { name: 'Railway', level: 50 },
     ]
   },
   {
@@ -30,7 +35,13 @@ const skillsCategories = [
       { name: 'Git/GitHub', level: 68 },
       { name: 'VS Code', level: 95 },
       { name: 'Figma', level: 50 },
-      { name: 'Vercel', level: 100 }
+      { name: 'Vercel', level: 100 },
+      { name: 'Antigravity', level: 80 },
+      { name: 'Android Studio', level: 40 },
+      { name: 'Blender', level: 60 },
+      { name: 'Adobe After Effects', level: 30 },
+      { name: 'DaVinci Resolve', level: 20 },
+
     ]
   }
 ];

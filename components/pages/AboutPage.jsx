@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { FiGithub, FiLinkedin, FiTwitter, FiCode, FiExternalLink, FiCpu } from 'react-icons/fi';
 import { SiLeetcode, SiHackerrank } from 'react-icons/si';
+import Link from 'next/link';
 
 export default function AboutPage() {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -54,6 +55,37 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* deploma*/}
+        <div className="mt-10 flex flex-col sm:flex-row mb-8 flex-wrap items-center gap-5">
+
+          {/* View Button */}
+          <Link
+            href="/dep.pdf"
+            target="_blank"
+            className="group relative flex h-14 w-full sm:w-[220px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 p-[1.5px] transition-all duration-500 hover:scale-105 hover:shadow-[0_0_35px_rgba(59,130,246,0.45)]"
+          >
+            <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full"></span>
+
+            <span className="relative flex h-full w-full items-center justify-center gap-2 rounded-2xl bg-[#09090B] px-7 text-white transition-all duration-500 group-hover:bg-transparent">
+              👁️ <span>View Diploma</span>
+            </span>
+          </Link>
+
+          {/* Download Button */}
+          <a
+            href="/dep.pdf"
+            download="Rahul_Diploma.pdf"
+            className="group relative flex h-14 w-full sm:w-[220px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-r from-fuchsia-500 via-purple-500 to-pink-600 p-[1.5px] transition-all duration-500 hover:scale-105 hover:shadow-[0_0_35px_rgba(217,70,239,0.45)]"
+          >
+            <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full"></span>
+
+            <span className="relative flex h-full w-full items-center justify-center gap-2 rounded-2xl bg-[#09090B] px-7 text-white transition-all duration-500 group-hover:bg-transparent">
+              ⬇ <span>Download</span>
+            </span>
+          </a>
+
         </div>
 
         {/* Developer Representation Section - Code & Projects */}
